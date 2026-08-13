@@ -7,15 +7,18 @@
 ## 🚀 Features
 
 - **AstroNvim v6+**: Modular, extensible, and up-to-date Neovim framework.
-- **Pre-configured LSP**: Out-of-the-box support for Lua, TypeScript, TailwindCSS, HTML, CSS, Markdown, and JSON.
+- **Pre-configured LSP**: Out-of-the-box support for Lua, TypeScript, TailwindCSS, HTML, CSS, Markdown, JSON, Oxlint, Biome, and ESLint.
 - **AI Integration**: GitHub Copilot plus OpenCode keymaps/workflows inside Neovim.
-- **Enhanced Editing**: Multi-cursor, fast surround, code movement, undotree, and more.
-- **UI Improvements**: Catppuccin theme, statusline, winbar, and diagnostic enhancements.
-- **Git Integration**: Git blame and diffview.
+- **Completion**: Blink.cmp with LSP, path, snippet, and buffer sources.
+- **Enhanced Editing**: Multi-cursor, mini.surround, flash.nvim, comment-box, code movement, undotree, and more.
+- **UI Improvements**: Catppuccin theme, statusline, winbar, minimap, colorful window separators, and diagnostic enhancements.
+- **Git Integration**: LazyGit, git blame, and diffview.
 - **Snippets**: Rich VSCode-style snippets for JavaScript, TypeScript, CSS, and Tailwind.
-- **Session Management**: Auto-restore sessions.
+- **Session Management**: Auto-restore directory sessions.
 - **Modern JS/TS Tooling**: Conditional `none-ls` setup for Oxlint, Dprint, Biome, and Prettier.
+- **LeetCode**: Integrated `leetcode.nvim` for solving problems directly in Neovim.
 - **Terminal Integration**: ToggleTerm and VSCode-like terminal navigation.
+- **Custom Logging**: `super_log` keymaps for quickly logging variables across languages.
 - **Performance Tweaks**: Large file optimizations and disabled unused plugins.
 
 ---
@@ -49,40 +52,52 @@ nvim
 
 ## 🗝️ Keymaps
 
-| Keymap            | Description                          | Mode            |
-| ----------------- | ------------------------------------ | --------------- |
-| `<Leader>r`       | Reload AstroCore                     | Normal          |
-| `<A-1>`...`<A-9>` | Switch to buffer 1-9                 | Normal/Insert   |
-| `<A-0>`           | Switch to last buffer                | Normal          |
-| `<F2>`            | Rename variable (LSP)                | Normal          |
-| `<Tab>`           | Indent current line                  | Normal          |
-| `<S-Tab>`         | Un-indent current line               | Normal          |
-| `<S-k>`           | Move 10 lines down                   | Normal          |
-| `<S-j>`           | Move 10 lines up                     | Normal          |
-| `<C-b>`           | Move to beginning of line            | Insert          |
-| `<C-e>`           | Move to end of line                  | Insert          |
-| `<C-h/j/k/l>`     | Move left/down/up/right              | Insert          |
-| `<Leader>k`       | Show information                     | Normal          |
-| `<A-q>`           | Escape terminal mode                 | Terminal        |
-| `<F7>`            | Open new terminal                    | Terminal        |
-| `<F8>`            | Open another terminal                | Normal/Terminal |
-| `p` (visual)      | Paste without yanking selection      | Visual          |
-| `d`, `x`, `c`     | Delete/change without yanking        | Normal/Visual   |
-| `<C-a>`           | Select all text                      | Normal          |
-| ...               | More in [AstroNvim docs][astro-maps] |
+| Keymap              | Description                          | Mode            |
+| ------------------- | ------------------------------------ | --------------- |
+| `<Leader>r`         | Reload AstroCore                     | Normal          |
+| `<C-s>`             | Save file                            | Insert          |
+| `<C-t>`             | Jump back (previous position)        | Normal/Insert   |
+| `<A-1>`...`<A-9>`   | Switch to buffer 1-9                 | Normal          |
+| `<A-0>`             | Switch to last buffer                | Normal          |
+| `<F2>`              | Rename variable (LSP)                | Normal          |
+| `<Leader>k`         | Show LSP hover information           | Normal          |
+| `<Tab>`             | Indent current line                  | Normal          |
+| `<S-Tab>`           | Un-indent current line               | Normal          |
+| `<S-j>`             | Move 10 lines down                   | Normal          |
+| `<S-k>`             | Move 10 lines up                     | Normal          |
+| `<C-b>`             | Move to beginning of line            | Insert          |
+| `<C-e>`             | Move to end of line                  | Insert          |
+| `<C-h/j/k/l>`       | Move left/down/up/right              | Insert          |
+| `<C-a>`             | Select all text                      | Normal          |
+| `s`                 | Flash jump                           | Normal/Visual   |
+| `S`                 | Flash treesitter                     | Normal/Visual   |
+| `<Leader>s`         | mini.surround menu                   | Normal          |
+| `<Leader>lg`        | Open LazyGit                         | Normal          |
+| `<Leader>O`         | OpenCode menu                        | Normal/Visual   |
+| `<C-A-l>`           | Log variable under cursor            | Normal/Visual   |
+| `<Leader>,l`        | Log variable under cursor            | Normal/Visual   |
+| `<Leader>,L`        | Log variable with type               | Normal/Visual   |
+| `<C-A-o>`           | Organize imports (TS/JS)             | Normal/Visual   |
+| `<A-q>`             | Escape terminal mode                 | Terminal        |
+| `<F8>`              | Open another terminal                | Normal/Terminal |
+| `p` (visual)        | Paste without yanking selection      | Visual          |
+| `d`, `x`, `c`       | Delete/change without yanking        | Normal/Visual   |
+| ...                 | More in [AstroNvim docs][astro-maps] |
 
 ---
 
 ## 📦 Plugins & Customizations
 
-- **LSP & Completion**: AstroNvim, astrolsp, mason, none-ls, copilot, opencode.nvim, luasnip, treesitter, tailwind-tools
-- **UI**: catppuccin, heirline, nvim-highlight-colors, snacks.nvim dashboard
-- **Editing**: vim-move, undotree, vim-visual-multi, treesj, wildfire, bigfile
+- **LSP & Completion**: AstroNvim, astrolsp, mason, none-ls, copilot, opencode.nvim, blink.cmp, luasnip, treesitter, tailwind-tools
+- **UI**: catppuccin, heirline, nvim-highlight-colors, neominimap, colorful-winsep, snacks.nvim dashboard
+- **Editing**: vim-move, undotree, vim-visual-multi, treesj, wildfire, bigfile, flash.nvim, mini.surround, comment-box
 - **Git**: lazygit, git-blame, diffview
 - **Terminal**: toggleterm-manager
 - **Snippets**: VSCode-style snippets for JS, TS, CSS, Tailwind ([see snippets](lua/snippets/))
+- **LeetCode**: leetcode.nvim
 - **Custom Keymaps**: See [`lua/keymaps.lua`](lua/keymaps.lua)
-- **Session Management**: Auto-restore sessions
+- **Custom Logging**: See [`lua/custom/super_log.lua`](lua/custom/super_log.lua)
+- **Session Management**: Auto-restore directory sessions
 
 ---
 

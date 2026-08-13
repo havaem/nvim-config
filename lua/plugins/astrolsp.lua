@@ -1,10 +1,3 @@
-if true then return {} end -- WARN: REMOVE THIS LINE TO ACTIVATE THIS FILE
-
--- AstroLSP allows you to customize the features in AstroNvim's LSP configuration engine
--- Configuration documentation can be found with `:h astrolsp`
--- NOTE: We highly recommend setting up the Lua Language Server (`:LspInstall lua_ls`)
---       as this provides autocomplete and documentation while editing
-
 ---@type LazySpec
 return {
   "AstroNvim/astrolsp",
@@ -56,44 +49,45 @@ return {
     },
     -- Configure buffer local auto commands to add when attaching a language server
     autocmds = {
-      -- first key is the `augroup` to add the auto commands to (:h augroup)
-      lsp_codelens_refresh = {
-        -- Optional condition to create/delete auto command group
-        -- can either be a string of a client capability or a function of `fun(client, bufnr): boolean`
-        -- condition will be resolved for each client on each execution and if it ever fails for all clients,
-        -- the auto commands will be deleted for that buffer
-        cond = "textDocument/codeLens",
-        -- cond = function(client, bufnr) return client.name == "lua_ls" end,
-        -- list of auto commands to set
+      code_actions_on_save = {
+        cond = "textDocument/codeAction",
         {
-          -- events to trigger
-          event = { "InsertLeave", "BufEnter" },
-          -- the rest of the autocmd options (:h nvim_create_autocmd)
-          desc = "Refresh codelens (buffer)",
+          event = "BufWritePre",
+          desc = "Run code actions on save",
           callback = function(args)
-            if require("astrolsp").config.features.codelens then vim.lsp.codelens.enable(true, { bufnr = args.buf }) end
+            local clients = vim.lsp.get_clients { bufnr = args.buf }
+            for _, client in ipairs(clients) do
+              if client:supports_method("textDocument/codeAction", args.buf) then
+                local encoding = client.offset_encoding or "utf-16"
+                local range_params = vim.lsp.util.make_range_params(0, encoding)
+                local params = {
+                  textDocument = range_params.textDocument,
+                  range = range_params.range,
+                  context = {
+                    only = {
+                      "source.addMissingImports",
+                      "source.fixAll",
+                    },
+                    diagnostics = {},
+                  },
+                }
+
+                local result = client:request_sync("textDocument/codeAction", params, 1000, args.buf)
+                for _, action in ipairs(result and result.result or {}) do
+                  if action.edit then vim.lsp.util.apply_workspace_edit(action.edit, encoding) end
+                  if action.command then
+                    local cmd = type(action.command) == "table" and action.command or action
+                    vim.lsp.util.execute_command(cmd)
+                  end
+                end
+              end
+            end
           end,
         },
       },
     },
     -- mappings to be set up on attaching of a language server
-    mappings = {
-      n = {
-        -- a `cond` key can provided as the string of a server capability to be required to attach, or a function with `client` and `bufnr` parameters from the `on_attach` that returns a boolean
-        gD = {
-          function() vim.lsp.buf.declaration() end,
-          desc = "Declaration of current symbol",
-          cond = "textDocument/declaration",
-        },
-        ["<Leader>uY"] = {
-          function() require("astrolsp.toggles").buffer_semantic_tokens() end,
-          desc = "Toggle LSP semantic highlight (buffer)",
-          cond = function(client)
-            return client:supports_method "textDocument/semanticTokens/full" and vim.lsp.semantic_tokens ~= nil
-          end,
-        },
-      },
-    },
+    mappings = {},
     -- A custom `on_attach` function to be run after the default `on_attach` function
     -- takes two parameters `client` and `bufnr`  (`:h lsp-attach`)
     on_attach = function(client, bufnr)

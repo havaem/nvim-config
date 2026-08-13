@@ -63,6 +63,10 @@ return {
       maps.n["<C-K>"] = function() require("vscode").action "workbench.action.navigateUp" end
       maps.n["<C-L>"] = function() require("vscode").action "workbench.action.navigateRight" end
 
+      -- terminal
+      maps.n["<F7>"] = function() require("vscode").action "workbench.action.terminal.toggleTerminal" end
+      maps.n["<C-'>"] = function() require("vscode").action "workbench.action.terminal.toggleTerminal" end
+
       -- buffer management
       maps.n["]b"] = "<Cmd>Tabnext<CR>"
       maps.n["[b"] = "<Cmd>Tabprevious<CR>"
@@ -129,5 +133,5 @@ return {
     end,
   },
   -- disable treesitter highlighting
-  { "nvim-treesitter/nvim-treesitter", opts = { highlight = { enable = false } } },
+  { "AstroNvim/astrocore", optional = true, opts = { treesitter = { highlight = false } } },
 }

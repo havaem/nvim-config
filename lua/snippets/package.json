@@ -12,6 +12,7 @@
       {
         "language": [
           "javascript",
+          "typescript",
           "typescriptreact"
         ],
         "path": "./javascript.json"

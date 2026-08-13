@@ -155,3 +155,8 @@ map(
 if not vim.g.vscode then require("which-key").add {
   { ENV.MENU_KEY, group = "⚡ " .. ENV.USERNAME },
 } end
+
+-- Ctrl + alt + o to sort import in typescript and javascript
+map({ "n", "v" }, "<C-A-o>", function()
+  if vim.fn.exists ":VtsExec" > 0 then vim.cmd "VtsExec organize_imports" end
+end, merge(defaultOptions, { desc = "Organize imports" }))

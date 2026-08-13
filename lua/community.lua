@@ -10,6 +10,7 @@ return {
   { import = "astrocommunity.pack.json" },
   { import = "astrocommunity.pack.oxlint" },
   { import = "astrocommunity.pack.biome" },
+  { import = "astrocommunity.pack.eslint" },
 
   -----------------------------------AI SUPPORT------------------------------
   { import = "astrocommunity.completion.copilot-lua" },
