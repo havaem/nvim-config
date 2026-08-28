@@ -55,33 +55,33 @@ return {
           event = "BufWritePre",
           desc = "Run code actions on save",
           callback = function(args)
-            local clients = vim.lsp.get_clients { bufnr = args.buf }
-            for _, client in ipairs(clients) do
-              if client:supports_method("textDocument/codeAction", args.buf) then
-                local encoding = client.offset_encoding or "utf-16"
-                local range_params = vim.lsp.util.make_range_params(0, encoding)
-                local params = {
-                  textDocument = range_params.textDocument,
-                  range = range_params.range,
-                  context = {
-                    only = {
-                      "source.addMissingImports",
-                      "source.fixAll",
-                    },
-                    diagnostics = {},
-                  },
-                }
-
-                local result = client:request_sync("textDocument/codeAction", params, 1000, args.buf)
-                for _, action in ipairs(result and result.result or {}) do
-                  if action.edit then vim.lsp.util.apply_workspace_edit(action.edit, encoding) end
-                  if action.command then
-                    local cmd = type(action.command) == "table" and action.command or action
-                    vim.lsp.util.execute_command(cmd)
-                  end
-                end
-              end
-            end
+            -- local clients = vim.lsp.get_clients { bufnr = args.buf }
+            -- for _, client in ipairs(clients) do
+            --   if client:supports_method("textDocument/codeAction", args.buf) then
+            --     local encoding = client.offset_encoding or "utf-16"
+            --     local range_params = vim.lsp.util.make_range_params(0, encoding)
+            --     local params = {
+            --       textDocument = range_params.textDocument,
+            --       range = range_params.range,
+            --       context = {
+            --         only = {
+            --           "source.addMissingImports",
+            --           "source.fixAll",
+            --         },
+            --         diagnostics = {},
+            --       },
+            --     }
+            --
+            --     local result = client:request_sync("textDocument/codeAction", params, 1000, args.buf)
+            --     for _, action in ipairs(result and result.result or {}) do
+            --       if action.edit then vim.lsp.util.apply_workspace_edit(action.edit, encoding) end
+            --       if action.command then
+            --         local cmd = type(action.command) == "table" and action.command or action
+            --         vim.lsp.util.execute_command(cmd)
+            --       end
+            --     end
+            --   end
+            -- end
           end,
         },
       },

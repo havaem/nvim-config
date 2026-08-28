@@ -19,49 +19,49 @@ map(
   "n",
   "<A-1>",
   function() require("astrocore.buffer").nav_to(1) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 1" })
 )
 map(
   "n",
   "<A-2>",
   function() require("astrocore.buffer").nav_to(2) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 2" })
 )
 map(
   "n",
   "<A-3>",
   function() require("astrocore.buffer").nav_to(3) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 3" })
 )
 map(
   "n",
   "<A-4>",
   function() require("astrocore.buffer").nav_to(4) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 4" })
 )
 map(
   "n",
   "<A-5>",
   function() require("astrocore.buffer").nav_to(5) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 5" })
 )
 map(
   "n",
   "<A-6>",
   function() require("astrocore.buffer").nav_to(6) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 6" })
 )
 map(
   "n",
   "<A-7>",
   function() require("astrocore.buffer").nav_to(7) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 7" })
 )
 map(
   "n",
   "<A-8>",
   function() require("astrocore.buffer").nav_to(8) end,
-  merge(defaultOptions, { desc = "Switch to tab 9" })
+  merge(defaultOptions, { desc = "Switch to tab 8" })
 )
 map(
   "n",

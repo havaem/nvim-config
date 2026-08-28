@@ -23,8 +23,6 @@ return {
   { import = "astrocommunity.editing-support.bigfile-nvim" },
   -- smart select like alt+shift+arrow left-right in vscode
   { import = "astrocommunity.editing-support.wildfire-nvim" },
-  -- edit bigfile faster
-  { import = "astrocommunity.editing-support.bigfile-nvim" },
 
   ------------------------------UI SUPPORT------------------------------
   -- theme
