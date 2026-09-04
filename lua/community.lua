@@ -51,4 +51,8 @@ return {
   -- { import = "astrocommunity.workflow.precognition-nvim" },
   -- Clarify and beautify your comments using boxes and lines.
   { import = "astrocommunity.editing-support.comment-box-nvim" },
+
+  -----------------------------UTILITY------------------------------
+  { import = "astrocommunity.utility.live-preview" },
+  { import = "astrocommunity.utility.nvim-toggler" },
 }
