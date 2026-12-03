@@ -13,8 +13,10 @@ return {
   { import = "astrocommunity.pack.eslint" },
 
   -----------------------------------AI SUPPORT------------------------------
-  { import = "astrocommunity.completion.copilot-lua" },
+  -- { import = "astrocommunity.completion.copilot-lua" },
   ------------------------------EDITING SUPPORT------------------------------
+  -- support for neovide
+  { import = "astrocommunity.recipes.neovide" },
   -- move code with alt h - j - k - l
   { import = "astrocommunity.editing-support.vim-move" },
   -- show the history of the file

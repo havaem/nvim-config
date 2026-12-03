@@ -1,12 +1,5 @@
 return {
-  { import = "astrocommunity.pack.html-css" },
-  {
-    "mason-org/mason-lspconfig.nvim",
-    optional = true,
-    opts = function(_, opts)
-      opts.ensure_installed = require("astrocore").list_insert_unique(opts.ensure_installed, { "tailwindcss" })
-    end,
-  },
+{ import = "astrocommunity.pack.html-css" },
   {
     "WhoIsSethDaniel/mason-tool-installer.nvim",
     optional = true,
@@ -24,7 +17,7 @@ return {
         tailwind = true,
       },
     },
-  },
+  },  
   {
     "AstroNvim/astrolsp",
     optional = true,
